@@ -2,7 +2,7 @@ theme = TokyoNight Storm
 
 copy-on-select = true
 
-font-size = 16
+font-size = 14
 
 window-height = 24
 window-width = 80
