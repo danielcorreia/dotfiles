@@ -9,3 +9,7 @@ window-width = 80
 
 # keybindings
 keybind = global:cmd+backslash=toggle_quick_terminal
+keybind = shift+enter=text:\x1b\r
+
+# ssh terminal config
+shell-integration-features = ssh-terminfo
