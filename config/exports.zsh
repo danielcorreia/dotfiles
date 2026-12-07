@@ -32,3 +32,4 @@ export XDG_CONFIG_HOME="$HOME/.config"
 
 # I don't want Husky ever to run locally
 export HUSKY=0
+
