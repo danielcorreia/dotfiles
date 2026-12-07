@@ -1,0 +1,12 @@
+# Global tool versions, symlinked to ~/.config/mise/config.toml
+# Per-project versions go in a local mise.toml (or .nvmrc / .node-version)
+
+[tools]
+node = "24"
+"npm:markdownlint-cli" = "latest"
+
+[settings]
+# Run `corepack enable` (yarn/pnpm shims) after installing node
+node.corepack = true
+# Respect .nvmrc / .node-version files in existing projects
+idiomatic_version_file_enable_tools = ["node"]
