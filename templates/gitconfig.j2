@@ -5,6 +5,8 @@
 	excludesfile = {{ ansible_env.HOME }}/.gitignore
 	editor = nvim
 	pager = delta
+[init]
+	defaultBranch = main
 [interactive]
 	diffFilter = delta --color-only
 [include]
@@ -15,6 +17,8 @@
 	features = tokyonight-storm
 [branch]
 	sort = -committerdate
+[rebase]
+	autoSquash = true
 [push]
 	default = simple
 	autoSetupRemote = true
