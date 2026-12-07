@@ -8,7 +8,7 @@ return {
         opts = {
             ensure_installed = {
                 "bash", "c", "diff", "html", "javascript", "lua", "luadoc",
-                "markdown", "markdown_inline", "query", "tmux", "typescript",
+                "markdown", "markdown_inline", "query", "typescript",
                 "vim", "vimdoc"
             },
             -- Autoinstall languages that are not installed

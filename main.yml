@@ -37,7 +37,6 @@
     - name: Symlink configurations to ~/.config
       with_items:
         - nvim
-        - tmux
         - ghostty
         - mise
       ansible.builtin.file:

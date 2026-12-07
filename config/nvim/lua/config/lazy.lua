@@ -36,7 +36,6 @@ require("lazy").setup({
 	require("plugins.neo-tree"),
 	require("plugins.nvim-cmp"),
 	require("plugins.telescope"),
-	require("plugins.tmux-navigator"),
 	require("plugins.todo-comments"),
 	require("plugins.tokyonight"),
 	require("plugins.treesitter"),

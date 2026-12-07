@@ -53,5 +53,3 @@ vim.keymap.set("n", "<leader>h", "<cmd>bprevious<CR>", { desc = "Previous item i
 vim.keymap.set("n", "<leader>l", "<cmd>bnext<CR>", { desc = "Next item in buffer list" })
 
 vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true, desc = "Make current file executable" })
-
-vim.keymap.set("n", "<C-f>", ":silent ! tmux neww tmux-sessionizer<CR>", { desc = "Open new tmux 'sessionizer'" })

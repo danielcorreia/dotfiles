@@ -26,7 +26,6 @@
     - python3
     - ripgrep
     - stow
-    - tmux
     - tree
 
 - name: Install apps with brew
@@ -78,7 +77,6 @@
     - branch-teleport
     - git-stand-up
     - pjscripts
-    - tmux-sessionizer
 
 - name: Ensure ~/.ssh exists
   ansible.builtin.file:
