@@ -1,0 +1,11 @@
+---
+- name: Install mise
+  community.general.homebrew:
+    name: mise
+    state: present
+
+# Tool versions live in config/mise/config.toml (symlinked to ~/.config/mise)
+- name: Install tools with mise
+  ansible.builtin.command: mise install --yes
+  register: mise_install
+  changed_when: "'installed' in mise_install.stderr"

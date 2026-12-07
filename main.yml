@@ -24,8 +24,8 @@
       prompt: Setup ohmyzsh? [y]/n
       private: false
 
-    - name: setup_node
-      prompt: Setup node? [y]/n
+    - name: setup_mise
+      prompt: Setup mise (node, …)? [y]/n
       private: false
 
   tasks:
@@ -39,6 +39,7 @@
         - nvim
         - tmux
         - ghostty
+        - mise
       ansible.builtin.file:
         src: "{{ playbook_dir }}/config/{{ item }}"
         path: "{{ ansible_env.HOME }}/.config/{{ item }}"
@@ -56,11 +57,8 @@
     - ansible.builtin.include_tasks: playbooks/ohmyzsh.yml
       when: setup_ohmyzsh != "n"
 
-    - ansible.builtin.include_tasks: playbooks/node.yml
-      when: setup_node != "n"
-      vars:
-        nvm: "v0.39.5"
-        node: "v20.9.0"
+    - ansible.builtin.include_tasks: playbooks/mise.yml
+      when: setup_mise != "n"
 
     - name: Save configuration for future runs
       ansible.builtin.copy:
@@ -70,6 +68,6 @@
           DOTFILES_SETUP_MACOS="{{ setup_macos }}"
           DOTFILES_SETUP_GIT="{{ setup_git }}"
           DOTFILES_SETUP_OHMYZSH="{{ setup_ohmyzsh }}"
-          DOTFILES_SETUP_NODE="{{ setup_node }}"
+          DOTFILES_SETUP_MISE="{{ setup_mise }}"
         dest: "{{ ansible_env.HOME }}/.config/dotfiles.conf"
         mode: '0600'

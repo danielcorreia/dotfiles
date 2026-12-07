@@ -98,9 +98,8 @@ bindkey -s ^f "tmux-sessionizer\n"
 # git branch switch
 bindkey -s ^b "branch-teleport\n"
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+# mise (node & other tool versions, see ~/.config/mise/config.toml)
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh

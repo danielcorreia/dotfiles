@@ -8,6 +8,10 @@ Open terminal and run this command
 
 `bash <(curl -S https://raw.githubusercontent.com/danielcorreia/dotfiles/refs/heads/master/bootstrap)`
 
+## Tool versions
+
+Node and other dev tools are managed by [mise](https://mise.jdx.dev). Global versions live in `config/mise/config.toml` (symlinked to `~/.config/mise/config.toml`); run `mise install` after changing them. Projects can pin their own versions with a `mise.toml`, `.nvmrc` or `.node-version`.
+
 ## Environment variables
 
 Exported by `config/exports.zsh`:
