@@ -32,6 +32,8 @@
   community.general.homebrew_cask:
     name: "{{ item }}"
     state: present
+    # Don't fail on apps that were installed outside of Homebrew
+    accept_external_apps: true
   loop:
     - alfred
     - ghostty
@@ -45,33 +47,33 @@
 
 - name: Ensure ~/.config exists
   ansible.builtin.file:
-    path: "{{ ansible_env.HOME }}/.config"
+    path: "{{ ansible_facts.env.HOME }}/.config"
     state: directory
 
 - name: Ensure ~/work exists
   ansible.builtin.file:
-    path: "{{ ansible_env.HOME }}/work"
+    path: "{{ ansible_facts.env.HOME }}/work"
     state: directory
 
 - name: Ensure ~/personal exists
   ansible.builtin.file:
-    path: "{{ ansible_env.HOME }}/personal"
+    path: "{{ ansible_facts.env.HOME }}/personal"
     state: directory
 
 - name: Clone my bin tools
   ansible.builtin.git:
     repo: https://github.com/danielcorreia/toolx.git
-    dest: "{{ ansible_env.HOME }}/personal/toolx"
+    dest: "{{ ansible_facts.env.HOME }}/personal/toolx"
 
 - name: Ensure ~/personal/bin exists
   ansible.builtin.file:
-    path: "{{ ansible_env.HOME }}/personal/bin"
+    path: "{{ ansible_facts.env.HOME }}/personal/bin"
     state: directory
 
 - name: Symlink toolx binaries to ~/personal/bin
   ansible.builtin.file:
-    src: "{{ ansible_env.HOME }}/personal/toolx/{{ item }}"
-    dest: "{{ ansible_env.HOME }}/personal/bin/{{ item }}"
+    src: "{{ ansible_facts.env.HOME }}/personal/toolx/{{ item }}"
+    dest: "{{ ansible_facts.env.HOME }}/personal/bin/{{ item }}"
     state: link
   loop:
     - branch-teleport
@@ -80,17 +82,17 @@
 
 - name: Ensure ~/.ssh exists
   ansible.builtin.file:
-    path: "{{ ansible_env.HOME }}/.ssh"
+    path: "{{ ansible_facts.env.HOME }}/.ssh"
     state: directory
 
 - name: Generate ssh key
   community.crypto.openssh_keypair:
-    path: "{{ ansible_env.HOME }}/.ssh/dc_ed25519"
+    path: "{{ ansible_facts.env.HOME }}/.ssh/dc_ed25519"
     passphrase: ""
     type: ed25519
 
 - name: Setup ssh config
   ansible.builtin.file:
     src: "{{ playbook_dir }}/config/ssh-config"
-    path: "{{ ansible_env.HOME }}/.ssh/config"
+    path: "{{ ansible_facts.env.HOME }}/.ssh/config"
     state: link

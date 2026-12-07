@@ -1,7 +1,7 @@
 ---
 - name: Check for oh my zsh
   ansible.builtin.stat:
-    path: "{{ ansible_env.HOME }}/.oh-my-zsh/oh-my-zsh.sh"
+    path: "{{ ansible_facts.env.HOME }}/.oh-my-zsh/oh-my-zsh.sh"
   register: ohmyzsh_script
 
 - name: Install oh my zsh
@@ -12,13 +12,13 @@
 - name: Install powerlevel10k
   ansible.builtin.git:
     repo: https://github.com/romkatv/powerlevel10k.git
-    dest: "{{ ansible_env.HOME }}/.oh-my-zsh//custom/themes/powerlevel10k"
+    dest: "{{ ansible_facts.env.HOME }}/.oh-my-zsh//custom/themes/powerlevel10k"
     depth: 1
 
 - name: Install zsh-autosuggestions
   ansible.builtin.git:
     repo: "https://github.com/zsh-users/zsh-autosuggestions"
-    dest: "{{ ansible_env.HOME }}/.oh-my-zsh/custom/plugins/zsh-autosuggestions"
+    dest: "{{ ansible_facts.env.HOME }}/.oh-my-zsh/custom/plugins/zsh-autosuggestions"
     depth: 1
 
 - name: Symlink configurations to ~
@@ -27,7 +27,7 @@
     - { src: 'zshrc', dest: '.zshrc' }
   ansible.builtin.file:
     src: "{{ playbook_dir }}/config/{{ item.src }}"
-    path: "{{ ansible_env.HOME }}/{{ item.dest }}"
+    path: "{{ ansible_facts.env.HOME }}/{{ item.dest }}"
     state: link
 
 - name: Symlink aliases/exports/functions
@@ -37,11 +37,11 @@
     - functions.zsh
   ansible.builtin.file:
     src: "{{ playbook_dir }}/config/{{ item }}"
-    path: "{{ ansible_env.HOME }}/.oh-my-zsh/custom/{{ item }}"
+    path: "{{ ansible_facts.env.HOME }}/.oh-my-zsh/custom/{{ item }}"
     state: link
 
 - name: Ensure private exports file exist
   ansible.builtin.copy:
     content: ""
-    dest: "{{ ansible_env.HOME }}/.oh-my-zsh/custom/private-exports.zsh"
+    dest: "{{ ansible_facts.env.HOME }}/.oh-my-zsh/custom/private-exports.zsh"
     force: false

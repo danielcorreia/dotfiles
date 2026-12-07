@@ -2,9 +2,9 @@
 - name: Setup git config
   ansible.builtin.template:
     src: templates/gitconfig.j2
-    dest: "{{ ansible_env.HOME }}/.gitconfig"
+    dest: "{{ ansible_facts.env.HOME }}/.gitconfig"
 
 - name: Create git global gitignore file
   ansible.builtin.file:
     src: "{{ playbook_dir }}/config/gitignore"
-    dest: "{{ ansible_env.HOME }}/.gitignore"
+    dest: "{{ ansible_facts.env.HOME }}/.gitignore"

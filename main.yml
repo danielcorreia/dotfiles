@@ -31,7 +31,7 @@
   tasks:
     - name: Ensure ~/.config exists
       ansible.builtin.file:
-        path: "{{ ansible_env.HOME }}/.config"
+        path: "{{ ansible_facts.env.HOME }}/.config"
         state: directory
 
     - name: Symlink configurations to ~/.config
@@ -41,7 +41,7 @@
         - mise
       ansible.builtin.file:
         src: "{{ playbook_dir }}/config/{{ item }}"
-        path: "{{ ansible_env.HOME }}/.config/{{ item }}"
+        path: "{{ ansible_facts.env.HOME }}/.config/{{ item }}"
         state: link
 
     - ansible.builtin.include_tasks: playbooks/system.yml
@@ -68,5 +68,5 @@
           DOTFILES_SETUP_GIT="{{ setup_git }}"
           DOTFILES_SETUP_OHMYZSH="{{ setup_ohmyzsh }}"
           DOTFILES_SETUP_MISE="{{ setup_mise }}"
-        dest: "{{ ansible_env.HOME }}/.config/dotfiles.conf"
+        dest: "{{ ansible_facts.env.HOME }}/.config/dotfiles.conf"
         mode: '0600'

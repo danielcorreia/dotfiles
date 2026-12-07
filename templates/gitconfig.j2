@@ -2,7 +2,7 @@
 	name = Daniel Correia
 	email = {{ email }}
 [core]
-	excludesfile = {{ ansible_env.HOME }}/.gitignore
+	excludesfile = {{ ansible_facts.env.HOME }}/.gitignore
 	editor = nvim
 	pager = delta
 [init]
@@ -10,7 +10,7 @@
 [interactive]
 	diffFilter = delta --color-only
 [include]
-	path = {{ ansible_env.HOME }}/.config/delta/themes/tokyonight.gitconfig
+	path = {{ ansible_facts.env.HOME }}/.config/delta/themes/tokyonight.gitconfig
 [delta]
 	navigate = true # use n and N to move between diff sections
 	dark = true
